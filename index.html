@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Retail Analytics System is an interactive dashboard for Indian retail sales, inventory, category, channel, and store performance analytics."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://amresh100kumar.github.io/retail-analytics-system/" />
+    <title>Retail Analytics System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">RA</div>
+          <div>
+            <p class="eyebrow">India Retail Ops</p>
+            <h1>Retail Analytics System</h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="resetFilters" type="button" title="Reset filters" aria-label="Reset filters">
+            ↻
+          </button>
+          <button class="primary-button" id="exportSummary" type="button">Export Summary</button>
+        </div>
+      </header>
+
+      <section class="filter-bar" aria-label="Dashboard filters">
+        <label>
+          <span>From</span>
+          <input id="startDate" type="date" />
+        </label>
+        <label>
+          <span>To</span>
+          <input id="endDate" type="date" />
+        </label>
+        <label>
+          <span>Store</span>
+          <select id="storeFilter"></select>
+        </label>
+        <label>
+          <span>Category</span>
+          <select id="categoryFilter"></select>
+        </label>
+        <label>
+          <span>Channel</span>
+          <select id="channelFilter"></select>
+        </label>
+      </section>
+
+      <section class="kpi-grid" aria-label="Key performance indicators">
+        <article class="kpi-card">
+          <span>Total Revenue</span>
+          <strong id="revenueKpi">₹0</strong>
+          <small id="revenueTrend">0% vs prior period</small>
+        </article>
+        <article class="kpi-card">
+          <span>Orders</span>
+          <strong id="ordersKpi">0</strong>
+          <small id="unitsKpi">0 units sold</small>
+        </article>
+        <article class="kpi-card">
+          <span>Gross Profit</span>
+          <strong id="profitKpi">₹0</strong>
+          <small id="marginKpi">0% margin</small>
+        </article>
+        <article class="kpi-card">
+          <span>Avg Order Value</span>
+          <strong id="aovKpi">₹0</strong>
+          <small id="basketKpi">0 items per order</small>
+        </article>
+        <article class="kpi-card risk">
+          <span>Stock Risk</span>
+          <strong id="stockRiskKpi">0</strong>
+          <small id="stockRiskLabel">low-stock SKUs</small>
+        </article>
+      </section>
+
+      <section class="main-grid">
+        <section class="chart-panel wide">
+          <div class="panel-head">
+            <div>
+              <h2>Revenue Trend</h2>
+              <p id="trendSubtitle">Daily revenue across selected stores</p>
+            </div>
+            <span id="trendPeak" class="metric-chip">Peak ₹0</span>
+          </div>
+          <canvas id="revenueChart" height="270" aria-label="Revenue trend chart"></canvas>
+        </section>
+
+        <aside class="insight-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Insights</h2>
+              <p>Priority actions from current filters</p>
+            </div>
+          </div>
+          <ol id="insightsList" class="insights-list"></ol>
+        </aside>
+
+        <section class="chart-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Category Sales</h2>
+              <p>Revenue by merchandise group</p>
+            </div>
+          </div>
+          <canvas id="categoryChart" height="260" aria-label="Category sales chart"></canvas>
+        </section>
+
+        <section class="chart-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Channel Mix</h2>
+              <p>Orders by selling channel</p>
+            </div>
+          </div>
+          <canvas id="channelChart" height="260" aria-label="Channel mix chart"></canvas>
+        </section>
+
+        <section class="chart-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Inventory Status</h2>
+              <p>Stock health across filtered assortment</p>
+            </div>
+          </div>
+          <canvas id="inventoryChart" height="260" aria-label="Inventory status chart"></canvas>
+        </section>
+
+        <section class="table-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Top Products</h2>
+              <p>Ranked by revenue contribution</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Units</th>
+                  <th>Revenue</th>
+                  <th>Margin</th>
+                </tr>
+              </thead>
+              <tbody id="topProductsTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="table-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Low Stock Alerts</h2>
+              <p>Items below reorder level</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Store</th>
+                  <th>Product</th>
+                  <th>Stock</th>
+                  <th>Reorder</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="stockAlertsTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="table-panel wide">
+          <div class="panel-head">
+            <div>
+              <h2>Store Performance</h2>
+              <p>City-level operating snapshot</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Store</th>
+                  <th>City</th>
+                  <th>Orders</th>
+                  <th>Revenue</th>
+                  <th>Profit</th>
+                  <th>AOV</th>
+                </tr>
+              </thead>
+              <tbody id="storePerformanceTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
